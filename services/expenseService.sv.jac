@@ -1,9 +1,5 @@
 """Expense Tracker Service - Categories with limits and expenses."""
 
-import from jaclang.core.llms { Anthropic }
-
-glob llm = Anthropic(model_name="claude-sonnet-4-20250514");
-
 node Category {
     has name: str;
     has max_limit: float;

@@ -1,26 +1,12 @@
-import from "@jac/runtime" { Link, useNavigate, jacIsLoggedIn }
-
-sv import from ..services.expenseService {
-    CategorySummary, get_category_summaries, get_total_spending, get_total_budget
-}
+import from "@jac/runtime" { useNavigate, jacIsLoggedIn }
 
 def:pub page() -> JsxElement {
-    has categories: list[CategorySummary] = [];
-    has total_spent: float = 0.0;
-    has total_budget: float = 0.0;
-    has loading: bool = True;
     has is_logged_in: bool = False;
 
     navigate = useNavigate();
 
     async can with entry {
         is_logged_in = jacIsLoggedIn();
-        if is_logged_in {
-            categories = get_category_summaries();
-            total_spent = get_total_spending();
-            total_budget = get_total_budget();
-        }
-        loading = False;
     }
 
     def go_to_dashboard(e: MouseEvent) -> None {
@@ -30,8 +16,6 @@ def:pub page() -> JsxElement {
     def go_to_login(e: MouseEvent) -> None {
         navigate("/login");
     }
-
-    overall_percentage = (total_spent / total_budget * 100.0) if total_budget > 0 else 0.0;
 
     return (
         <div className="min-h-screen bg-background">
@@ -67,39 +51,6 @@ def:pub page() -> JsxElement {
                             )}
                         </div>
                     </div>
-
-                    {is_logged_in and not loading and total_budget > 0 and (
-                        <div className="card p-8 max-w-4xl mx-auto">
-                            <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-2xl font-bold text-foreground">Your Budget Overview</h2>
-                                <span className={"text-lg font-semibold " + ("text-success" if overall_percentage < 80 else "text-destructive")}>
-                                    {str(int(overall_percentage)) + "% used"}
-                                </span>
-                            </div>
-                            
-                            <div className="relative h-4 bg-muted rounded-full overflow-hidden mb-8">
-                                <div 
-                                    className={"h-full rounded-full transition-all duration-500 " + ("bg-success" if overall_percentage < 80 else "bg-destructive")}
-                                    style={{"width": str(min(overall_percentage, 100)) + "%"}}
-                                ></div>
-                            </div>
-                            
-                            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                                <div className="text-center p-4 bg-muted/50 rounded-xl">
-                                    <p className="text-muted-foreground text-sm mb-1">Total Budget</p>
-                                    <p className="text-2xl font-bold text-foreground">{"$" + str(int(total_budget))}</p>
-                                </div>
-                                <div className="text-center p-4 bg-muted/50 rounded-xl">
-                                    <p className="text-muted-foreground text-sm mb-1">Total Spent</p>
-                                    <p className="text-2xl font-bold text-primary">{"$" + str(int(total_spent))}</p>
-                                </div>
-                                <div className="text-center p-4 bg-muted/50 rounded-xl col-span-2 md:col-span-1">
-                                    <p className="text-muted-foreground text-sm mb-1">Remaining</p>
-                                    <p className="text-2xl font-bold text-success">{"$" + str(int(total_budget - total_spent))}</p>
-                                </div>
-                            </div>
-                        </div>
-                    )}
                 </div>
             </div>
 
