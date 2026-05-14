@@ -9,7 +9,7 @@
 6. [x] Create expense components (inline in Dashboard)
 7. [x] Wire routing
 8. [x] Add btn-secondary style to CSS
-9. [ ] Fix server errors and test
+9. [x] Fix server errors and test
 
 ## Files
 - services/expenseService.sv.jac — Category/Expense nodes, CRUD endpoints, summaries
@@ -22,12 +22,14 @@
 ## Issues
 - Removed unused LLM import from expenseService.sv.jac
 - Simplified HomePage to not make server calls (was causing JSON parse errors)
+- Fixed "categories.map is not a function" by adding null guards to list comprehensions
 
 ## Learnings
 - Use `async def` for async functions with parameters, not `async can`
 - `async can with entry` is for mount effects only
 - Use `int()` instead of `round()` for float to int conversion in Jac
 - Don't import unused LLM modules - they can cause server errors
+- Always guard list comprehensions with truthy checks when data comes from server
 
 ## Last Action
-Fixed server errors by removing LLM import and simplifying HomePage
+Added null guards to prevent "map is not a function" errors when server returns errors

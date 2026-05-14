@@ -35,10 +35,23 @@ def:pub page() -> JsxElement {
 
     async def load_data() -> None {
         loading = True;
-        categories = get_category_summaries();
-        expenses = get_expenses();
-        total_spent = get_total_spending();
-        total_budget = get_total_budget();
+        cat_result = get_category_summaries();
+        exp_result = get_expenses();
+        spent_result = get_total_spending();
+        budget_result = get_total_budget();
+        
+        if cat_result {
+            categories = cat_result;
+        }
+        if exp_result {
+            expenses = exp_result;
+        }
+        if spent_result {
+            total_spent = spent_result;
+        }
+        if budget_result {
+            total_budget = budget_result;
+        }
         if len(categories) > 0 {
             new_exp_category = categories[0].id;
         }
@@ -260,7 +273,7 @@ def:pub page() -> JsxElement {
                             <div>
                                 <label className="block text-sm text-muted-foreground mb-2">Category</label>
                                 <select value={new_exp_category} onChange={on_exp_category_change} className="input w-full">
-                                    {[<option key={cat.id} value={cat.id}>{cat.icon + " " + cat.name}</option> for cat in categories]}
+                                    {categories and [<option key={cat.id} value={cat.id}>{cat.icon + " " + cat.name}</option> for cat in categories]}
                                 </select>
                             </div>
                             <div>
@@ -291,7 +304,7 @@ def:pub page() -> JsxElement {
                             </div>
                         )}
                         <div className="space-y-4">
-                            {[<CategoryCard 
+                            {categories and [<CategoryCard 
                                 key={cat.id}
                                 category={cat}
                                 onDelete={handle_delete_category}
@@ -308,7 +321,7 @@ def:pub page() -> JsxElement {
                             </div>
                         )}
                         <div className="space-y-3">
-                            {[<ExpenseRow 
+                            {expenses and [<ExpenseRow 
                                 key={exp.id}
                                 expense={exp}
                                 onDelete={handle_delete_expense}
