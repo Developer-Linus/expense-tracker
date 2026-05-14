@@ -73,6 +73,14 @@ body {
     }
   }
 
+  .btn-secondary {
+    @apply bg-muted text-foreground border-border;
+
+    &:hover:not(:disabled) {
+      @apply bg-card border-primary/30;
+    }
+  }
+
   .btn-ghost {
     @apply border-transparent bg-transparent text-muted-foreground text-[0.8125rem];
 
